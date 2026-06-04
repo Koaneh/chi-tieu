@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💸 Quản lý chi tiêu</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-icon">💸</span>
+      <span class="logo-text">Chi Tiêu</span>
+    </div>
+    <div class="header-actions">
+      <button class="btn-icon" id="btnExportCSV" title="Xuất CSV">📥 Xuất CSV</button>
+      <button class="btn-icon btn-danger" id="btnClearAll" title="Xóa tất cả">🗑️ Xóa hết</button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="main">
+
+  <!-- ===== QUICK INPUT SECTION ===== -->
+  <section class="section quick-section">
+    <h2 class="section-title">⚡ Nhập nhanh</h2>
+
+    <!-- Quick preset buttons -->
+    <div class="quick-presets">
+      <div class="preset-group">
+        <span class="preset-label">🍚 Ăn tối</span>
+        <div class="preset-btns">
+          <button class="preset-btn" data-amount="25000" data-cat="Ăn uống" data-note="Ăn tối">25k</button>
+          <button class="preset-btn" data-amount="30000" data-cat="Ăn uống" data-note="Ăn tối">30k</button>
+          <button class="preset-btn" data-amount="35000" data-cat="Ăn uống" data-note="Ăn tối">35k</button>
+          <button class="preset-btn" data-amount="45000" data-cat="Ăn uống" data-note="Ăn tối">45k</button>
+        </div>
+      </div>
+      <div class="preset-group">
+        <span class="preset-label">🥗 Ăn trưa</span>
+        <div class="preset-btns">
+          <button class="preset-btn" data-amount="25000" data-cat="Ăn uống" data-note="Ăn trưa">25k</button>
+          <button class="preset-btn" data-amount="30000" data-cat="Ăn uống" data-note="Ăn trưa">30k</button>
+          <button class="preset-btn" data-amount="35000" data-cat="Ăn uống" data-note="Ăn trưa">35k</button>
+          <button class="preset-btn" data-amount="45000" data-cat="Ăn uống" data-note="Ăn trưa">45k</button>
+        </div>
+      </div>
+      <div class="preset-group">
+        <span class="preset-label">Nhanh</span>
+        <div class="preset-btns">
+          <button class="preset-btn" data-amount="25000" data-cat="Cafe / Trà sữa" data-note="Cafe">☕ Cafe 25k</button>
+          <button class="preset-btn" data-amount="50000" data-cat="Đi lại" data-note="Đổ xăng">⛽ Xăng 50k</button>
+          <button class="preset-btn" data-amount="5000" data-cat="Đi lại" data-note="Gửi xe">🅿️ Gửi xe 5k</button>
+          <button class="preset-btn" data-amount="100000" data-cat="Mua sắm" data-note="Mua đồ">🛍️ Mua đồ 100k</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Repeat last transaction -->
+    <div class="repeat-last" id="repeatLastArea" style="display:none">
+      <button class="btn-repeat" id="btnRepeatLast">🔁 Thêm lại: <span id="repeatLastLabel"></span></button>
+    </div>
+
+    <!-- Manual input form -->
+    <div class="input-card">
+      <div class="input-row">
+        <div class="input-group input-amount">
+          <label>Số tiền <span class="hint">(25k, 25000, 25.000)</span></label>
+          <input type="text" id="inputAmount" placeholder="Ví dụ: 35k" autocomplete="off" />
+        </div>
+        <div class="input-group">
+          <label>Danh mục</label>
+          <select id="inputCategory">
+            <option value="Ăn uống">🍜 Ăn uống</option>
+            <option value="Cafe / Trà sữa">☕ Cafe / Trà sữa</option>
+            <option value="Đi lại">🚗 Đi lại</option>
+            <option value="Học tập">📚 Học tập</option>
+            <option value="Mua sắm">🛍️ Mua sắm</option>
+            <option value="Giải trí">🎮 Giải trí</option>
+            <option value="Sức khỏe">💊 Sức khỏe</option>
+            <option value="Điện nước">💡 Điện nước</option>
+            <option value="Tụ tập">🎉 Tụ tập</option>
+            <option value="Khác">📦 Khác</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label>Ngày</label>
+          <input type="date" id="inputDate" />
+        </div>
+      </div>
+      <div class="input-row">
+        <div class="input-group input-note">
+          <label>Ghi chú <span class="hint">(không bắt buộc)</span></label>
+          <input type="text" id="inputNote" placeholder="Ăn tối với bạn bè..." autocomplete="off" />
+        </div>
+        <button class="btn-save" id="btnSave">💾 Lưu chi tiêu</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== KPI OVERVIEW ===== -->
+  <section class="section kpi-section">
+    <h2 class="section-title">📊 Tổng quan</h2>
+
+    <!-- Budget input -->
+    <div class="budget-row">
+      <div class="budget-input-wrap">
+        <label>💰 Ngân sách tháng (VND)</label>
+        <div class="budget-input-inner">
+          <input type="text" id="inputBudget" placeholder="Ví dụ: 3000000 hoặc 3tr" />
+          <button id="btnSetBudget">Đặt ngân sách</button>
+        </div>
+      </div>
+      <div class="budget-input-wrap">
+        <label>💵 Thu nhập tháng (VND)</label>
+        <div class="budget-input-inner">
+          <input type="text" id="inputIncome" placeholder="Ví dụ: 10000000 hoặc 10tr" />
+          <button id="btnSetIncome">Cập nhật</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="kpi-grid">
+      <div class="kpi-card kpi-today">
+        <div class="kpi-icon">📅</div>
+        <div class="kpi-body">
+          <div class="kpi-label">Chi tiêu hôm nay</div>
+          <div class="kpi-value" id="kpiToday">0 ₫</div>
+        </div>
+      </div>
+      <div class="kpi-card kpi-month">
+        <div class="kpi-icon">📆</div>
+        <div class="kpi-body">
+          <div class="kpi-label">Chi tiêu tháng này</div>
+          <div class="kpi-value" id="kpiMonth">0 ₫</div>
+        </div>
+      </div>
+      <div class="kpi-card kpi-budget">
+        <div class="kpi-icon">🎯</div>
+        <div class="kpi-body">
+          <div class="kpi-label">Ngân sách</div>
+          <div class="kpi-value" id="kpiBudget">Chưa đặt</div>
+        </div>
+      </div>
+      <div class="kpi-card kpi-remain">
+        <div class="kpi-icon">💚</div>
+        <div class="kpi-body">
+          <div class="kpi-label">Còn lại</div>
+          <div class="kpi-value" id="kpiRemain">—</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Budget progress bar -->
+    <div class="budget-progress-wrap" id="budgetProgressWrap">
+      <div class="budget-progress-header">
+        <span>Đã dùng <strong id="budgetPercent">0%</strong> ngân sách</span>
+        <span id="budgetProgressLabel"></span>
+      </div>
+      <div class="budget-progress-bar">
+        <div class="budget-progress-fill" id="budgetProgressFill"></div>
+      </div>
+    </div>
+
+    <!-- Alerts -->
+    <div id="alertArea"></div>
+
+    <!-- Smart suggestions -->
+    <div class="suggestion-box" id="suggestionBox"></div>
+  </section>
+
+  <!-- ===== CHARTS ===== -->
+  <section class="section charts-section">
+    <h2 class="section-title">📈 Biểu đồ</h2>
+    <div class="charts-grid">
+      <div class="chart-card">
+        <div class="chart-title">🍕 Cơ cấu chi tiêu</div>
+        <div class="chart-wrap"><canvas id="chartPie"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">📅 Chi tiêu theo ngày</div>
+        <div class="chart-wrap"><canvas id="chartBar"></canvas></div>
+      </div>
+      <div class="chart-card chart-compare">
+        <div class="chart-title">📊 So sánh 2 tháng gần nhất</div>
+        <div class="chart-wrap"><canvas id="chartCompare"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TRANSACTIONS ===== -->
+  <section class="section tx-section">
+    <h2 class="section-title">📋 Giao dịch</h2>
+
+    <!-- Filters -->
+    <div class="filters">
+      <div class="filter-group">
+        <label>Tháng</label>
+        <input type="month" id="filterMonth" />
+      </div>
+      <div class="filter-group">
+        <label>Danh mục</label>
+        <select id="filterCat">
+          <option value="">Tất cả</option>
+          <option value="Ăn uống">🍜 Ăn uống</option>
+          <option value="Cafe / Trà sữa">☕ Cafe / Trà sữa</option>
+          <option value="Đi lại">🚗 Đi lại</option>
+          <option value="Học tập">📚 Học tập</option>
+          <option value="Mua sắm">🛍️ Mua sắm</option>
+          <option value="Giải trí">🎮 Giải trí</option>
+          <option value="Sức khỏe">💊 Sức khỏe</option>
+          <option value="Điện nước">💡 Điện nước</option>
+          <option value="Tụ tập">🎉 Tụ tập</option>
+          <option value="Khác">📦 Khác</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Transaction list -->
+    <div class="tx-list" id="txList">
+      <div class="tx-empty">Chưa có giao dịch nào. Hãy thêm khoản chi đầu tiên! 🎉</div>
+    </div>
+  </section>
+
+  <!-- ===== SMART INSIGHTS ===== -->
+  <section class="section insights-section">
+    <h2 class="section-title">🧠 Nhận xét chi tiêu</h2>
+    <div class="insights-list" id="insightsList"></div>
+  </section>
+
+</main>
+
+<!-- Toast notification -->
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
